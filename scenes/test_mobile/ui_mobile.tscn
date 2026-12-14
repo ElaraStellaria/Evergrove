@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://b80bkpmy050rd"]
 
+[ext_resource type="Texture2D" uid="uid://rrjc0i4u75j3" path="res://assets/game/button/Button.png" id="1_mrnse"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_yuf8s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qng1s"]
+atlas = ExtResource("1_mrnse")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qprk"]
+atlas = ExtResource("1_mrnse")
+region = Rect2(9, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fra1b"]
+atlas = ExtResource("1_mrnse")
+region = Rect2(0, 8, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vii82"]
+atlas = ExtResource("1_mrnse")
+region = Rect2(9, 8, 7, 7)
 
 [node name="Control" type="Control" unique_id=129392895]
 layout_mode = 3
@@ -13,28 +30,28 @@ grow_vertical = 2
 [node name="Ui Mobile" type="CanvasLayer" parent="." unique_id=624324619]
 
 [node name="right" type="TouchScreenButton" parent="Ui Mobile" unique_id=2141294153]
-position = Vector2(129, 280)
-scale = Vector2(0.3, 0.3)
-texture_normal = ExtResource("1_yuf8s")
+position = Vector2(136, 280)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_qng1s")
 shape_visible = false
 action = "walk_right"
 
 [node name="left" type="TouchScreenButton" parent="Ui Mobile" unique_id=1376688703]
-position = Vector2(59, 280)
-scale = Vector2(0.3, 0.3)
-texture_normal = ExtResource("1_yuf8s")
+position = Vector2(55.999996, 280.00003)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_3qprk")
 action = "walk_left"
 
 [node name="down" type="TouchScreenButton" parent="Ui Mobile" unique_id=1874985176]
-position = Vector2(94, 318)
-scale = Vector2(0.3, 0.3)
-texture_normal = ExtResource("1_yuf8s")
+position = Vector2(96.00001, 320)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_fra1b")
 action = "walk_down"
 
 [node name="up" type="TouchScreenButton" parent="Ui Mobile" unique_id=738181224]
-position = Vector2(94, 242)
-scale = Vector2(0.3, 0.3)
-texture_normal = ExtResource("1_yuf8s")
+position = Vector2(96, 240)
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_vii82")
 action = "walk_up"
 
 [node name="hit" type="TouchScreenButton" parent="Ui Mobile" unique_id=1707618098]

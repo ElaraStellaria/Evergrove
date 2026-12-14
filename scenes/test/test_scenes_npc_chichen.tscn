@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dmng0y6272h6c" path="res://scenes/characters/player/player.tscn" id="2_fbxak"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_fbxak"]
-vertices = PackedVector2Array(310.21875, 166.92188, 311.78906, 207.67188, 280.59375, 227.71875, 245.75, 200.17969, 236.60156, 167.36719, 271.34375, 144.71094)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(225, 163, 271, 133, 320, 161, 322, 213, 280, 240, 237, 206)])
+vertices = PackedVector2Array(358, 213.85156, 235.78906, 212.13281, 234.21875, 138, 358, 138)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(224, 128, 368, 128, 368, 224, 226, 222)])
 
 [node name="TestNpcChichen" type="Node2D" unique_id=611102696]
 y_sort_enabled = true
@@ -35,15 +35,26 @@ y_sort_enabled = true
 tile_set = ExtResource("1_w44uy")
 
 [node name="Player" parent="." unique_id=875955773 instance=ExtResource("2_fbxak")]
-position = Vector2(200, 187)
+position = Vector2(176, 168)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=946271890]
 zoom = Vector2(3, 3)
 
 [node name="Chickens" type="Node2D" parent="." unique_id=1232836241]
+top_level = true
+y_sort_enabled = true
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Chickens" unique_id=2146940502]
 navigation_polygon = SubResource("NavigationPolygon_fbxak")
 
 [node name="Chicken" parent="Chickens" unique_id=2096002085 instance=ExtResource("2_awl7u")]
 position = Vector2(268, 177)
+
+[node name="Chicken2" parent="Chickens" unique_id=380539720 instance=ExtResource("2_awl7u")]
+position = Vector2(288, 168)
+
+[node name="Chicken3" parent="Chickens" unique_id=1913818496 instance=ExtResource("2_awl7u")]
+position = Vector2(288, 192)
+
+[node name="Chicken4" parent="Chickens" unique_id=2145508212 instance=ExtResource("2_awl7u")]
+position = Vector2(312, 176)

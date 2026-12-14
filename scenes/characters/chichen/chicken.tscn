@@ -32,7 +32,7 @@ region = Rect2(48, 16, 16, 16)
 [sub_resource type="SpriteFrames" id="SpriteFrames_g7b7a"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 5.0,
 "texture": SubResource("AtlasTexture_lx4b0")
 }, {
 "duration": 1.0,
@@ -40,7 +40,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -68,24 +68,29 @@ radius = 4.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1950695088]
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_g7b7a")
-animation = &"walk"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.962087
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1895834759]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_g7b7a")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=269091381]
+debug_enabled = true
+debug_use_custom = true
+debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="StateMachine" type="Node" parent="." unique_id=73008745 node_paths=PackedStringArray("initial_node_state")]
 script = ExtResource("2_ewlck")
 initial_node_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1574767609]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1574767609 node_paths=PackedStringArray("character", "animated_sprite_2d")]
 script = ExtResource("3_rcyck")
+character = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="Walk" type="Node" parent="StateMachine" unique_id=1665384344 node_paths=PackedStringArray("character", "animated_sprite_2d")]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1665384344 node_paths=PackedStringArray("character", "animated_sprite_2d", "navigation_agent_2d")]
 script = ExtResource("4_rcyck")
 character = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+navigation_agent_2d = NodePath("../../NavigationAgent2D")
